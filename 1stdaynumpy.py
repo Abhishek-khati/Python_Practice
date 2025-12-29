@@ -1,4 +1,4 @@
-import numpy as np
+import numpy as np 
 arrar=np.array([1,2,3,4,5,6,7,8,9,10])
 print(np.sum(arrar))
 print(np.mean(arrar))
@@ -18,4 +18,5 @@ print(a[:,:1])# print elements of first column
 #print(np.sum(a[:5])) python mei directly 2d ements ka sum nhi hot apahle 1 bana padega phir first first five ka sum iske kiye .flatten ka use karn apadega
 d=a.flatten()
 print(d)# 2d array converted into 1 d array
-print(sum(d[:5]))# sum of first  five elemnts of the array
+
+print(sum(d[:5]))# sum of first 5 elemnts of the array
