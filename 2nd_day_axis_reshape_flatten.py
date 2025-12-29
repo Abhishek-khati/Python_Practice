@@ -14,12 +14,13 @@ print(b.reshape(3,2))
 print(a.ravel())
 print(a.flatten())
 
-c=a.flatten()
+c=a.flatten()#give a copyof the original one and doesnt change the original while hcnaing the chnges inth  eanother one
 c[0]=10
 print(a)
 print(c)
 
-d=a.ravel()
+d=a.ravel()# gives a view of the originaal and change th eoriginal one  if change anything in the not original one  opsite of flatten but both have same work  it is less memory take and fast and oppite id of flatten
 d[0]=10
 print(a)
+
 print(d)
