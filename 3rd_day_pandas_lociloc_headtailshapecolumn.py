@@ -20,4 +20,5 @@ print(df.loc[(df["City"]=="Delhi") & (df["Marks"]>80)])
 # format for iloc df.iloc[row_number,column_number]
 print(df.iloc[:1,:2])
 print(df.iloc[:,:3])
+#loc is end included and iloc is end excluded
 
