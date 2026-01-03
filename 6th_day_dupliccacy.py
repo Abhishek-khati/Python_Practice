@@ -15,5 +15,6 @@ print(df)
 print(df["City"].value_counts())
 print(df["City"].value_counts(normalize=True)*100)
 print(df.groupby("City")["Marks"].mean())
-print(df["City"].unique())
-print(df.nunique())
+print(df["City"].unique())# ives the city name s uniquely
+
+print(df.nunique())no of unique items in the df all of the unique nams
