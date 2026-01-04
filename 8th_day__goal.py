@@ -19,4 +19,5 @@ print(df.groupby("Product")["Sales"].sum().sort_values(ascending=False))
 print(df.groupby(["City","Product"])["Sales"].sum())
 
 df["Sales_level"]=df["Sales"].apply(lambda x: "High" if x>=50000 else("Medium" if x>=30000 else "Low"))
-print(df)
+
+print(df)# no here we can easily seethat we have added a sales alevel column in th eoriginal data on the based of sales
