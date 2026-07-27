@@ -4,3 +4,12 @@ for i in range (row):
         print("*"*row)
     else :
         print("*"+" "*(row-2)+"*") 
+#next code pattern
+m=5
+for i in range (m):
+    for j in range(m):
+        if i==j or i+j== m-1:
+            print  (" * ",end="") 
+        else:
+            print("  ",end="")
+    print() 
