@@ -13,3 +13,24 @@ for i in range (m):
         else:
             print("  ",end="")
     print() 
+ # k pattern printing
+y=4
+k=2
+for i in range(7):
+    for j in range(5):
+        if j==0 or i+j==y or  i-j==k:
+            print(" * ", end="")
+        else:
+            print(" ",end="")
+    print()
+
+#new pattern 
+n= int(input("enter your number"))
+y=n-2
+for i in range (n):
+    for j in range (n):
+        if i+j<=2:
+            print(" ",end="")
+        else: 
+             print("*",end="")
+    print()
