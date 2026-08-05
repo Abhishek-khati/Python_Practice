@@ -22,3 +22,10 @@ for i in range (len(s)):
         charac+=1
 print(charac)
 print(count)
+
+# reverse without slicing
+s = "hello world i am abhishek"
+t=" "
+for i in range(len(s),0,-1):
+    t+=s[i-1]
+print(t)
