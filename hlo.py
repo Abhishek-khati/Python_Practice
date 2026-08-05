@@ -10,4 +10,15 @@ list1.reverse()
 print("The binary equivalent is: ",end="")  
 for j in list1:
     print(j,end="")     
-    
+
+#counting spaces and characters in the string
+s="hello world i am abhishek"
+count=0
+charac=0
+for i in range (len(s)):
+    if s[i]=="":
+        count+=1
+    else:
+        charac+=1
+print(charac)
+print(count)
