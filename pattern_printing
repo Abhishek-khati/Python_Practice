@@ -34,3 +34,26 @@ for i in range (n):
         else: 
              print("*",end="")
     print()
+
+#PYRAMID PATTERN
+row=5
+column=9
+a=row -2
+b=row
+for i in range (row ):
+    for  j in range(column):
+        if i+j<=a or j-i>=b:
+            print(" ",end="")
+        else:
+            print("@",end="")
+    print()
+
+# FLOYD's TRIANGLE
+
+a=1
+n=5
+for i in range (n):
+    for j in range(i):
+            print(a ,end=" ")
+            a=a+1
+    print()
