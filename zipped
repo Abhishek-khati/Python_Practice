@@ -1,0 +1,10 @@
+n,x=map(int,input().split())
+lis=[]
+for _ in range(x):
+  lis.append(list(map(float,input().split())))
+ans=[]
+c=zip(*lis)
+for i in c:
+  ans.append(sum(i)/len(i))
+for j in ans:
+  print(j)
