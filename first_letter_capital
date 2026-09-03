@@ -1,0 +1,22 @@
+import os
+def solve(d):
+  ans=[]
+  ca=True
+  for i in d:
+    
+    if i==" ":
+      ans.append(i)
+      ca=True
+    else:
+      if i== True and i.isalpha:
+        ans.append(i.upper())
+        ca=False
+      else:
+        ans.append(i)
+        ca=False
+if __name__=="__main__":
+  fptr=open(os.environ['OUTPUT_PATH','W'])
+  s=input()
+  result=solve(s)
+  fptr.write(result+'/n')
+  fptr.close()
