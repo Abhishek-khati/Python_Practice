@@ -6,6 +6,7 @@ data={"Order_id":[1,2,3,4,5,6,7,8],
       "Sales":[55000,20000,22000,np.nan,30000,18000,25000,60000]}
 df=pd.DataFrame(data)
 # which city total sales id highest
+print(df.size())
 print(df.groupby("City")["Sales"].sum().sort_values(ascending=False))
 # which product have highest average slaes
 print(df.groupby("Product")["Sales"].mean().sort_values(ascending=False))
