@@ -4,7 +4,7 @@ a=np.array([
     [4,5,6],
     [7,8,9] 
 ])
-print(np.sum(a,axis=0))
+print(np.sum(a,axis=0)) # using axis 0 we do calculations columns and using axis 1 we do calculations in row
 print(np.sum(a,axis=1))
 print(np.max(a,axis=0))
 print(np.min(a,axis=1))
