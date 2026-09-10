@@ -9,4 +9,4 @@ df=pd.DataFrame(data)
 print(df.sort_values("Marks",ascending=False))# in ti s sort the values by marks in decending order
 print(df.groupby("City")["Marks"].mean())#in this we group cities and found their mean
 print(df.groupby("City")["Marks"].max())
-# group by is method which splits the data into  group and pwerform aggregation functon or calculations o neach group
+# groupby by is method which splits the data into  group and pwerform aggregation functon or calculations o neach group
