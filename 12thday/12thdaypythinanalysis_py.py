@@ -1,7 +1,7 @@
 import pandas  as pd 
 import numpy as np
 df=pd.read_csv("D:\\retail_sales_dataset.csv")
-print(df.head()   )#  checking the heading o f the columns
+print(df.head()   )#  Checking the heading o f the columns
 
 print(df.isnull().sum()  ) #  checking if rhere is any empty rows clonumns
 print(df.groupby("Gender")["Total Amount"].sum())# checking the total amont of the  the profit gained the by gender which gender amke our max profit
