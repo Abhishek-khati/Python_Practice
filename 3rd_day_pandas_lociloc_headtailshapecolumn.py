@@ -12,7 +12,7 @@ print(df.shape)# gives the dimension shape
 print(df.columns)#gives output  as nmae city marks and dtype of al like here object
 print(df["Marks"])#prints marks
 print(df[["Name","City"]])#prints name city
-print(df["Marks"].dtype) #gives datatye of the column
+print(df["Marks"].dtype) #Gives datatye of the column
 
 print(df.loc[df["Marks"]>80])
 print(df.loc[(df["City"]=="Delhi") & (df["Marks"]>80)])
