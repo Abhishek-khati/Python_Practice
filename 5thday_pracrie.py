@@ -13,7 +13,7 @@ df["Marks"].fillna(df["Marks"].mean(),inplace=True)
 df.fillna({
     "Marks":df["Marks"].mean(),
     "City":"unknown"
-    #so this depends on that we have to dropna or fill na on the basis of the msiing oercentage if the oercentage is aroun ten to  tenty hten fill na otherwise  dropna the emptty
+    #So this depends on that we have to dropna or fill na on the basis of the msiing oercentage if the oercentage is aroun ten to  tenty hten fill na otherwise  dropna the emptty
 },inplace=True)
 print(df)
 
