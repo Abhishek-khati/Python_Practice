@@ -1,0 +1,27 @@
+a=[1,2,3,[4,6,7],7,8]
+l=len(a)
+for  i in range(l):
+  if type(a[i])== list :
+    for j in a[i]:
+      print(j)
+  else:
+    print(a[i])
+
+#one more question  for similar list,but now we have to update a element
+a=[1,2,3,[7,4,3],6,9]
+l=len(a)
+for i in range(l):
+  if type(a[i]) == list:
+      for j in range(len(a[i])): # similar code as above here one change  here is we are updating the list and list 
+          if a[i][j] == 4:       #inside list so the element which is outside easily change by index and also for the  
+              a[i][j]=123        #inside element we have to use  double indexing  for i and j.... so it is done by this for updating  for printing we can use j . SO, the best practices  are use length inside range for the list that is good
+          else:
+              pass
+  else:
+      if a[i] == 6:
+          a[i]=1244
+      else :
+          pass
+print(a)
+
+
