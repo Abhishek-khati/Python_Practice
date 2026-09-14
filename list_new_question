@@ -14,7 +14,7 @@ for i in range(l):
   if type(a[i]) == list:
       for j in range(len(a[i])): # similar code as above here one change  here is we are updating the list and list 
           if a[i][j] == 4:       #inside list so the element which is outside easily change by index and also for the  
-              a[i][j]=123        #inside element we have to use  double indexing  for i and j.... so it is done by this for updating  for printing we can use j . SO, the best practices  are use length inside range for the list that is good
+              a[i][j]=123        #inside element we have to use  double indexing  for i and j.... so it is done by this for updating  for printing we can use j . SO, the best practices  are use length inside range for the list that is good.
           else:
               pass
   else:
