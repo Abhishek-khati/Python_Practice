@@ -10,7 +10,7 @@ df=pd.DataFrame({
 print(df.isnull())
 print(df.isnull().sum())
 
-#handle missing values
+#Handle missing values
 df["Marks"].fillna(df["Marks"].mean(),inplace=True)#filling null valueso of marks with the mean of th emarks  and permanently doing it
 df["City"].fillna("Unknown",inplace=True)# filling null values of the city with unknwn
 # or fillna togethre etc
