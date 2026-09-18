@@ -1,0 +1,15 @@
+l=[]
+n=int(input("give list size"))
+for i in range(n):
+  if i==3:
+    k=[]
+    j=int(input("enter new size"))
+    for p in range(j):
+      s=int(input("value:  "))
+      k.append(s)
+    l.append(k)
+  else:
+    s=int(input("value:  "))
+    l.append(s)
+print(l)
+  
