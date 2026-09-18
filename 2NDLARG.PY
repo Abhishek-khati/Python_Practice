@@ -1,8 +1,13 @@
-numbers=[4,6,3,7,3,8]
+numbers=[4,6,3,9,3,12]
 numbers=list(set(numbers))
-large=numbers[0]
+l=numbers[0]
+large=l
 for i in numbers:
     
     if i>large:
-        large=i-1
+        large=i  # first largest
+for j in numbers:
+  if j>l and j< large:  #second largest
+    l=j
 print(large)
+print (l,"second largest")
