@@ -1,0 +1,8 @@
+s='abf'
+sum=0
+
+for i in s:
+  first= ord(i)-96
+  opp=27-first
+  sum=sum+first*opp
+print(sum)
