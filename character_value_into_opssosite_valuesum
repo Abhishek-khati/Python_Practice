@@ -6,3 +6,8 @@ for i in s:
   opp=27-first
   sum=sum+first*opp
 print(sum)
+
+#next question is take string as a input from user and then print the elements of even indexes
+
+s=input('enter ')
+print(s[::2})
