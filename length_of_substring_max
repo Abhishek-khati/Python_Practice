@@ -1,0 +1,11 @@
+s= input("enter the string ")
+sub=[]
+l=[]
+for i in s:
+  if i not in l:
+    l.append(i)
+  else:
+    sub.append(l)
+    l=[]
+print(sub)
+print(max(len(i) for i in sub))
