@@ -7,7 +7,7 @@ for i in numbers:
     if i>large:
         large=i  # first largest
 for j in numbers:
-  if j>l and j< large:  #second largest
+  if j>l and j< large:  #Second largest
     l=j
 print(large)
 print (l,"second largest")
