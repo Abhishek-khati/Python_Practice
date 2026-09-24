@@ -1,4 +1,4 @@
 *args- accepts unknown arguments means unknown no o of coming arguments and set them in a tuple
-**kwargs- accepts unknown arguments and set them in a dictionaries
+**kwargs- accepts Unknown arguments and set them in a dictionaries
 sys.argv- used to take input from the terminal ex print(argv[0]) etc and this is also known by command line argument
 and the all codes are interpreted but the functions in python compiles first then give result (unbounded errors)
