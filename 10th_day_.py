@@ -13,7 +13,7 @@ print(df.groupby("Product")["Sales"].mean().sort_values(ascending=False))
 # which city should be focusd for more benefit
 print(df.groupby("City")["Sales"].sum().sort_values(ascending=False))
 print(df.groupby("City")['Product'].count())
-# give city wise max sale
+# Give city wise max sale
 print(df.groupby("City")["Sales"].max())
 #Here we can see by this data delhi has highest sale and max prouct need, so focusing on delhi sales will be more  benefit for us that doesnt means hat focusing on only but we will focus on all of them but the delhi more
 # also we can see that the product which is demanded more we increase its supply for  no shortage in future and we can also sse the city wise max sales  which is of delhi 60000 which is increadible
