@@ -9,7 +9,7 @@ ar=np.array([[1,2,3],
 print(ar*5)
 print(arrar[:5])#Print all elements till 5
 print(ar[:2]) #Print two rows and all columns
-print(ar[:2,:1])#print two rows and one column
+print(ar[:2,:1])#Print two rows and one column
 print(ar[:,:2])#print all rows and one column
 
 a=np.array([[1,2,3],[4,5,6],[7,8,9]])
