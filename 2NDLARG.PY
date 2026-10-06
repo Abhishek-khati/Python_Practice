@@ -5,7 +5,7 @@ large=l
 for i in numbers:
     
     if i>large:
-        large=i  # first largest
+        large=i  # First largest
 for j in numbers:
   if j>l and j< large:  #Second largest
     l=j
