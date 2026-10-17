@@ -7,6 +7,6 @@ data={
 
 df=pd.DataFrame(data)
 
-print(df.iloc[:2,:2])#print(first two rows and nmae and age columns)
-print(df.loc[df["Age"]>21])#print age greater than 21 students
-print(df.loc[:,("Name","City")])#prints name and city colums and all rows data using loc
+print(df.iloc[:2,:2])#Print(first two rows and nmae and age columns)
+print(df.loc[df["Age"]>21])#Print age greater than 21 students
+print(df.loc[:,("Name","City")])#Prints name and city colums and all rows data using loc
