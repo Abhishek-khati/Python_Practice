@@ -1,0 +1,390 @@
+# SQL Window Functions Practice — Day 1
+
+## Overview
+
+Today's SQL practice covers Common Table Expressions (CTEs), window functions, department-wise ranking, average salary, total salary, running totals, and `LAG()`.
+
+**Topics covered:**
+- `DENSE_RANK()`
+- `PARTITION BY`
+- Common Table Expressions (CTEs)
+- `AVG() OVER()`
+- `SUM() OVER()`
+- `LAG()`
+- `ORDER BY` in window functions
+- `ROWS BETWEEN`
+- Running totals
+- Filtering window function results
+
+---
+
+## 1. Sample Employees Table
+
+```sql
+CREATE TABLE employees (
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT
+);
+
+INSERT INTO employees (name, department, salary)
+VALUES
+    ('Aman', 'IT', 40000),
+    ('Neha', 'IT', 60000),
+    ('Ravi', 'IT', 50000),
+    ('Priya', 'HR', 30000),
+    ('Karan', 'HR', 50000);
+```
+
+### View the data
+
+```sql
+SELECT *
+FROM employees;
+```
+
+| name | department | salary |
+|---|---|---:|
+| Aman | IT | 40000 |
+| Neha | IT | 60000 |
+| Ravi | IT | 50000 |
+| Priya | HR | 30000 |
+| Karan | HR | 50000 |
+
+---
+
+## 2. Department-Wise Salary Ranking Using DENSE_RANK()
+
+**Question:** Rank employees by salary within each department, from highest to lowest.
+
+```sql
+SELECT
+    name,
+    department,
+    salary,
+    DENSE_RANK() OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+    ) AS salary_rank
+FROM employees;
+```
+
+**Key concepts:**
+- `PARTITION BY department` creates a separate ranking for each department.
+- `ORDER BY salary DESC` places the highest salary first.
+- `DENSE_RANK()` assigns the same rank to tied salaries without skipping the next rank.
+
+---
+
+## 3. Find the Second-Highest Salary Employee in Each Department
+
+**Question:** Find employees whose salary ranks second within their department.
+
+```sql
+WITH highest AS (
+    SELECT
+        name,
+        department,
+        salary,
+        DENSE_RANK() OVER (
+            PARTITION BY department
+            ORDER BY salary DESC
+        ) AS rankk
+    FROM employees
+)
+SELECT
+    name,
+    department,
+    salary
+FROM highest
+WHERE rankk = 2;
+```
+
+**Expected output:**
+
+| name | department | salary |
+|---|---|---:|
+| Ravi | IT | 50000 |
+| Priya | HR | 30000 |
+
+`DENSE_RANK()` identifies the second-highest distinct salary in each department. If multiple employees share that salary, all of them are returned.
+
+---
+
+## 4. Find the Highest-Paid Employee in Each Department
+
+**Question:** Find every employee with the highest salary in their department, including ties.
+
+```sql
+WITH highest AS (
+    SELECT
+        name,
+        department,
+        salary,
+        DENSE_RANK() OVER (
+            PARTITION BY department
+            ORDER BY salary DESC
+        ) AS rankk
+    FROM employees
+)
+SELECT
+    name,
+    department,
+    salary
+FROM highest
+WHERE rankk = 1;
+```
+
+**Expected output:**
+
+| name | department | salary |
+|---|---|---:|
+| Neha | IT | 60000 |
+| Karan | HR | 50000 |
+
+---
+
+## 5. Find Employees Earning More Than Their Department's Average Salary
+
+**Question:** Calculate the average salary for each department and display only employees earning more than that average.
+
+```sql
+WITH averag AS (
+    SELECT
+        name,
+        department,
+        salary,
+        AVG(salary) OVER (
+            PARTITION BY department
+        ) AS avg_salary
+    FROM employees
+)
+SELECT
+    name,
+    department,
+    salary,
+    avg_salary
+FROM averag
+WHERE salary > avg_salary;
+```
+
+**Expected output:**
+
+| name | department | salary | avg_salary |
+|---|---|---:|---:|
+| Neha | IT | 60000 | 50000 |
+| Karan | HR | 50000 | 40000 |
+
+**Key concept:** `AVG() OVER (PARTITION BY department)` calculates the department average while preserving individual employee rows.
+
+---
+
+## 6. Calculate Total Salary for Each Department
+
+**Question:** Display each employee's salary along with the total salary of their department.
+
+```sql
+WITH total AS (
+    SELECT
+        name,
+        department,
+        salary,
+        SUM(salary) OVER (
+            PARTITION BY department
+        ) AS department_total
+    FROM employees
+)
+SELECT
+    name,
+    department,
+    salary,
+    department_total
+FROM total;
+```
+
+**Expected output:**
+
+| name | department | salary | department_total |
+|---|---|---:|---:|
+| Aman | IT | 40000 | 150000 |
+| Neha | IT | 60000 | 150000 |
+| Ravi | IT | 50000 | 150000 |
+| Priya | HR | 30000 | 80000 |
+| Karan | HR | 50000 | 80000 |
+
+**Key concept:** Unlike `GROUP BY`, a window function calculates the department total without collapsing employee rows.
+
+---
+
+## 7. Sample Monthly Sales Table
+
+```sql
+CREATE TABLE monthly_sales (
+    month VARCHAR(10),
+    sales INT
+);
+
+INSERT INTO monthly_sales (month, sales)
+VALUES
+    ('Jan', 10000),
+    ('Feb', 15000),
+    ('Mar', 12000),
+    ('Apr', 8000);
+```
+
+For reliable chronological ordering in larger datasets, use a date column or a month number rather than sorting month names alphabetically.
+
+## 8. Calculate the Running Total of Monthly Sales
+
+**Question:** Calculate cumulative sales from the first month through the current month.
+
+```sql
+SELECT
+    month,
+    sales,
+    SUM(sales) OVER (
+        ORDER BY CASE month
+            WHEN 'Jan' THEN 1
+            WHEN 'Feb' THEN 2
+            WHEN 'Mar' THEN 3
+            WHEN 'Apr' THEN 4
+        END
+        ROWS BETWEEN UNBOUNDED PRECEDING
+             AND CURRENT ROW
+    ) AS running_total
+FROM monthly_sales;
+```
+
+**Expected output:**
+
+| month | sales | running_total |
+|---|---:|---:|
+| Jan | 10000 | 10000 |
+| Feb | 15000 | 25000 |
+| Mar | 12000 | 37000 |
+| Apr | 8000 | 45000 |
+
+### Understanding the Frame Clause
+
+```sql
+ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+```
+
+- `ROWS`: defines the rows included in the calculation.
+- `UNBOUNDED PRECEDING`: starts at the first row of the window partition.
+- `CURRENT ROW`: ends at the current row.
+
+This produces a running total.
+
+---
+
+## 9. Calculate the Difference from the Previous Month Using LAG()
+
+**Question:** Find the difference between the current month's sales and the previous month's sales.
+
+```sql
+SELECT
+    month,
+    sales,
+    sales - LAG(sales) OVER (
+        ORDER BY CASE month
+            WHEN 'Jan' THEN 1
+            WHEN 'Feb' THEN 2
+            WHEN 'Mar' THEN 3
+            WHEN 'Apr' THEN 4
+        END
+    ) AS sales_difference
+FROM monthly_sales;
+```
+
+**Expected output:**
+
+| month | sales | sales_difference |
+|---|---:|---:|
+| Jan | 10000 | NULL |
+| Feb | 15000 | 5000 |
+| Mar | 12000 | -3000 |
+| Apr | 8000 | -4000 |
+
+**Key concept:** `LAG()` retrieves a value from a preceding row. The first month returns `NULL` because there is no previous month.
+
+---
+
+## 10. Use ROWS BETWEEN 1 PRECEDING AND CURRENT ROW
+
+**Question:** Calculate the sum of the current month's sales and the immediately preceding month's sales.
+
+```sql
+SELECT
+    month,
+    sales,
+    SUM(sales) OVER (
+        ORDER BY CASE month
+            WHEN 'Jan' THEN 1
+            WHEN 'Feb' THEN 2
+            WHEN 'Mar' THEN 3
+            WHEN 'Apr' THEN 4
+        END
+        ROWS BETWEEN 1 PRECEDING AND CURRENT ROW
+    ) AS two_month_total
+FROM monthly_sales;
+```
+
+**Expected output:**
+
+| month | sales | two_month_total |
+|---|---:|---:|
+| Jan | 10000 | 10000 |
+| Feb | 15000 | 25000 |
+| Mar | 12000 | 27000 |
+| Apr | 8000 | 20000 |
+
+**Key concept:** `1 PRECEDING` includes one previous row, while `CURRENT ROW` includes the row being calculated.
+
+---
+
+## 11. Important Difference: GROUP BY vs Window Functions
+
+### Using GROUP BY
+
+```sql
+SELECT
+    department,
+    SUM(salary) AS department_total
+FROM employees
+GROUP BY department;
+```
+
+Returns one row per department.
+
+### Using a Window Function
+
+```sql
+SELECT
+    name,
+    department,
+    salary,
+    SUM(salary) OVER (
+        PARTITION BY department
+    ) AS department_total
+FROM employees;
+```
+
+Returns every employee row along with the department total.
+
+---
+
+## Key Learnings
+
+1. `DENSE_RANK()` is useful for finding the highest or second-highest distinct salary.
+2. `PARTITION BY` divides rows into groups for window calculations.
+3. CTEs make complex queries easier to read and allow filtering of window function results.
+4. `AVG() OVER()` calculates averages without removing individual rows.
+5. `SUM() OVER()` calculates department totals or running totals.
+6. `LAG()` accesses values from previous rows.
+7. `ROWS BETWEEN` defines which rows are included in a window calculation.
+8. `ORDER BY` determines the sequence used by ranking, `LAG()`, and running-total calculations.
+
+---
+
+**Practice status:** SQL Window Functions — Day 1 completed.
