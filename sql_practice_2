@@ -1,0 +1,237 @@
+# SQL Practice Notes — Window Functions, CTEs & Running Totals
+
+## Topics Covered
+- Window Functions
+- `PARTITION BY` and `ORDER BY`
+- `ROWS BETWEEN`
+- `SUM()` and `AVG()` with `OVER()`
+- Common Table Expressions (CTEs)
+- `DENSE_RANK()`
+- `LAG()` and month-over-month sales difference
+
+---
+
+## 1. Sample Employees Table
+
+Table name: `employees`
+
+| name | department | salary |
+|---|---|---:|
+| Aman | IT | 40000 |
+| Neha | IT | 60000 |
+| Ravi | IT | 50000 |
+| Priya | HR | 30000 |
+| Karan | HR | 50000 |
+
+## 2. Running Total Using SUM()
+
+Calculate a running salary total within each department, ordered from highest salary to lowest.
+
+```sql
+SELECT
+    name,
+    department,
+    salary,
+    SUM(salary) OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS running_total
+FROM employees;
+```
+
+**Concepts:**
+- `PARTITION BY department`: Calculates separately for each department.
+- `ORDER BY salary DESC`: Processes employees from highest salary to lowest.
+- `UNBOUNDED PRECEDING`: Starts from the first row in the window.
+- `CURRENT ROW`: Ends at the current row.
+
+## 3. Understanding ROWS BETWEEN
+
+The window frame controls which rows are included in a window calculation.
+
+### A. From the first row to the current row
+
+```sql
+ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+```
+
+Useful for cumulative totals and running averages.
+
+### B. Previous row and current row
+
+```sql
+ROWS BETWEEN 1 PRECEDING AND CURRENT ROW
+```
+
+Includes the previous row and current row.
+
+### C. Previous two rows and current row
+
+```sql
+ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+```
+
+Includes up to three rows: two previous rows and the current row.
+
+### D. Current row and next two rows
+
+```sql
+ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING
+```
+
+Includes the current row and up to two following rows.
+
+### E. Current row to the last row
+
+```sql
+ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING
+```
+
+Includes the current row and all remaining rows in the window.
+
+### F. Entire partition
+
+```sql
+ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+```
+
+Includes all rows in the partition.
+
+**Important:** `PRECEDING` means earlier rows, `FOLLOWING` means later rows, and `UNBOUNDED` means there is no fixed row limit in that direction.
+
+## 4. ROWS vs RANGE
+
+When an ordered window contains duplicate values, `ROWS` and `RANGE` can produce different results.
+
+Example salaries:
+
+| name | salary |
+|---|---:|
+| Aman | 60000 |
+| Ravi | 50000 |
+| Neha | 50000 |
+| Priya | 30000 |
+
+### Using ROWS
+
+```sql
+SUM(salary) OVER (
+    ORDER BY salary DESC, name ASC
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+)
+```
+
+Each row is processed individually. The name provides a tie-breaker for equal salaries.
+
+### Using RANGE
+
+```sql
+SUM(salary) OVER (
+    ORDER BY salary DESC
+)
+```
+
+In MySQL, an ordered window with no explicit frame generally uses a default `RANGE` frame. Rows with the same ordering value can receive the same cumulative result because they are peers.
+
+**Best practice:** Explicitly specify `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` when you want a row-by-row running total.
+
+## 5. Department-Wise Total Salary
+
+Calculate the total salary of each department while keeping every employee row.
+
+```sql
+SELECT
+    name,
+    department,
+    salary,
+    SUM(salary) OVER (
+        PARTITION BY department
+    ) AS department_total
+FROM employees;
+```
+
+Alternatively, specify the entire partition explicitly:
+
+```sql
+SELECT
+    name,
+    department,
+    salary,
+    SUM(salary) OVER (
+        PARTITION BY department
+        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+    ) AS department_total
+FROM employees;
+```
+
+Both queries return the same department totals.
+
+**Difference from GROUP BY:**
+- `GROUP BY department` returns one row per department.
+- `SUM() OVER (PARTITION BY department)` preserves every employee row.
+
+## 6. Department-Wise Average Salary
+
+Calculate each employee's department average.
+
+```sql
+SELECT
+    name,
+    department,
+    salary,
+    AVG(salary) OVER (
+        PARTITION BY department
+    ) AS avg_department_salary
+FROM employees;
+```
+
+Expected averages:
+
+| department | average salary |
+|---|---:|
+| IT | 50000 |
+| HR | 40000 |
+
+`ORDER BY` is not required when calculating the average of the entire department.
+
+## 7. Employees Earning Above Their Department Average Using a CTE
+
+**Problem:** Find employees whose salaries are greater than their department's average salary.
+
+```sql
+WITH avgg AS (
+    SELECT
+        name,
+        department,
+        salary,
+        AVG(salary) OVER (
+            PARTITION BY department
+        ) AS avg_salary
+    FROM employees
+)
+SELECT
+    name,
+    department,
+    salary,
+    avg_salary
+FROM avgg
+WHERE salary > avg_salary;
+```
+
+Expected output:
+
+| name | department | salary | avg_salary |
+|---|---|---:|---:|
+| Neha | IT | 60000 | 50000 |
+| Karan | HR | 50000 | 40000 |
+
+**Why use a CTE?**
+
+The CTE calculates `avg_salary` first. The outer query then filters employees using `WHERE salary > avg_salary`.
+
+In MySQL, a window function cannot be used directly in the `WHERE` clause of the same query block. A CTE or subquery lets us filter the calculated result in an outer query.
+
+## 8. Second-Highest Distinct Salary in Each Department
+
+``` 
