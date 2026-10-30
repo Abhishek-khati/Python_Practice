@@ -1,0 +1,17 @@
+numbers=[1,2,3,4,6,15,16,17,18,19,30]
+result=[]
+longest=0
+num=[numbers[0]]
+for i in range(1,len(numbers)):
+  if numbers[i]==numbers[i-1]+1:
+    num.append(numbers[i])
+  else:
+    if longest<len(num):
+      longest=len(num)
+      result=num.copy()
+    num=[numbers[i]]
+if longest<len(num):
+      longest=len(num)
+      result=num.copy()
+print(f"numbers in sequence={longest}")
+print(f"longest sequence={result}")
