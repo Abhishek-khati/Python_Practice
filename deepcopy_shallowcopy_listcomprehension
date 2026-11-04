@@ -1,0 +1,391 @@
+# Python Learning Notes – Shallow Copy, Deep Copy & List Comprehension
+
+## 1. Shallow Copy in Python
+
+A shallow copy creates a new outer object, but it does not create separate copies of nested objects. Instead, nested objects are shared between the original and copied object.
+
+### Three ways to create a shallow copy
+
+**Method 1: Using `.copy()`**
+
+```python
+original = [1, 2, 3]
+copy_list = original.copy()
+
+print(original is copy_list)  # False
+print(original == copy_list)  # True
+```
+
+**Method 2: Using List Slicing `[:]`**
+
+```python
+original = [1, 2, 3]
+copy_list = original[:]
+
+print(original is copy_list)  # False
+```
+
+**Method 3: Using `copy.copy()`**
+
+```python
+import copy
+
+original = [1, 2, 3]
+copy_list = copy.copy(original)
+
+print(original is copy_list)  # False
+```
+
+### Shallow Copy with Nested Lists
+
+```python
+import copy
+
+original = [[1, 2], [3, 4]]
+shallow = copy.copy(original)
+
+shallow[0].append(100)
+
+print(original)
+print(shallow)
+```
+
+**Output:**
+
+```python
+[[1, 2, 100], [3, 4]]
+[[1, 2, 100], [3, 4]]
+```
+
+**Why does this happen?**
+
+- The outer lists are separate objects.
+- The inner lists are shared objects.
+- Modifying a shared nested list affects both outer lists.
+
+---
+
+## 2. Deep Copy in Python
+
+A deep copy creates a new object and recursively creates copies of nested objects as well.
+
+It does not share nested mutable objects with the original.
+
+### Using `copy.deepcopy()`
+
+```python
+import copy
+
+original = [[1, 2], [3, 4]]
+
+deep = copy.deepcopy(original)
+
+deep[0].append(100)
+
+print(original)
+print(deep)
+```
+
+**Output:**
+
+```python
+[[1, 2], [3, 4]]
+[[1, 2, 100], [3, 4]]
+```
+
+**Why does this happen?**
+
+- The outer lists are separate.
+- The inner lists are also separate.
+- Changes in the copied nested lists do not affect the original.
+
+---
+
+## 3. Shallow Copy vs Deep Copy
+
+| Feature | Shallow Copy | Deep Copy |
+|---|---|---|
+| Creates a new outer object | Yes | Yes |
+| Copies nested objects separately | No | Yes |
+| Shares nested mutable objects | Yes | No |
+| Memory usage | Generally lower | Generally higher |
+| Speed | Generally faster | Generally slower |
+| Function | `copy.copy()` | `copy.deepcopy()` |
+
+### Important Operators: `is` vs `==`
+
+**`==` (Equality Operator)**
+
+Checks whether two objects have equal values.
+
+**`is` (Identity Operator)**
+
+Checks whether two variables refer to the same object.
+
+Example:
+
+```python
+a = [1, 2, 3]
+b = [1, 2, 3]
+
+print(a == b)  # True
+print(a is b)  # False
+```
+
+Here, values are equal, but objects are different.
+
+### Important Note
+
+```python
+a = [1, 2, 3]
+b = a
+
+print(a is b)  # True
+```
+
+Both variables refer to the same object.
+
+---
+
+# 4. List Comprehension in Python
+
+List comprehension is a concise way to create a new list using an iterable, optional conditions and expressions.
+
+It reduces code length compared to traditional `for` loops.
+
+### Normal For Loop
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+result = []
+
+for num in numbers:
+    result.append(num * 2)
+
+print(result)
+```
+
+**Output:**
+
+```python
+[2, 4, 6, 8, 10]
+```
+
+### Using List Comprehension
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+result = [num * 2 for num in numbers]
+
+print(result)
+```
+
+**Output:**
+
+```python
+[2, 4, 6, 8, 10]
+```
+
+---
+
+## 5. List Comprehension with Conditions
+
+We can use conditions to filter elements from a list.
+
+### Example: Extract Even Numbers
+
+```python
+numbers = [1, 2, 3, 4, 5, 6]
+
+result = [num for num in numbers if num % 2 == 0]
+
+print(result)
+```
+
+**Output:**
+
+```python
+[2, 4, 6]
+```
+
+### Example: Extract Odd Numbers
+
+```python
+numbers = [1, 2, 3, 4, 5, 6]
+
+result = [num for num in numbers if num % 2 != 0]
+
+print(result)
+```
+
+**Output:**
+
+```python
+[1, 3, 5]
+```
+
+---
+
+## 6. List Comprehension with If-Else
+
+We can use `if-else` to assign different values depending on a condition.
+
+### Example: Convert Numbers into Even and Odd
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+result = [
+    "Even" if num % 2 == 0 else "Odd"
+    for num in numbers
+]
+
+print(result)
+```
+
+**Output:**
+
+```python
+['Odd', 'Even', 'Odd', 'Even', 'Odd']
+```
+
+### Understanding the Logic
+
+```python
+"Even" if num % 2 == 0 else "Odd"
+```
+
+- If the condition is True → Returns `"Even"`.
+- If the condition is False → Returns `"Odd"`.
+
+### Boolean Output vs Even/Odd Output
+
+**Boolean List:**
+
+```python
+result = [num % 2 == 0 for num in numbers]
+```
+
+Output:
+
+```python
+[False, True, False, True, False]
+```
+
+**Even/Odd List:**
+
+```python
+result = [
+    "Even" if num % 2 == 0 else "Odd"
+    for num in numbers
+]
+```
+
+Output:
+
+```python
+['Odd', 'Even', 'Odd', 'Even', 'Odd']
+```
+
+The first expression returns Boolean values, whereas the second returns strings.
+
+---
+
+## 7. List Comprehension Syntax
+
+### Basic Syntax
+
+```python
+[expression for item in iterable]
+```
+
+### With Condition
+
+```python
+[expression for item in iterable if condition]
+```
+
+### With If-Else
+
+```python
+[value_if_true if condition else value_if_false for item in iterable]
+```
+
+| Component | Purpose |
+|---|---|
+| Expression | Value to store in the new list |
+| For | Iterates through elements |
+| If | Filters elements |
+| If-Else | Selects a value based on a condition |
+
+---
+
+# 8. Practice Questions
+
+### Question 1: Even and Odd
+
+Given:
+
+```python
+numbers = [12, 45, 67, 80, 91, 100]
+```
+
+Convert each number into `"Even"` or `"Odd"` using list comprehension.
+
+### Question 2: Square of Numbers
+
+Given:
+
+```python
+numbers = [1, 2, 3, 4, 5]
+```
+
+Create a new list containing the square of each number.
+
+Expected output:
+
+```python
+[1, 4, 9, 16, 25]
+```
+
+### Question 3: Filter Numbers
+
+Given:
+
+```python
+numbers = [10, 15, 20, 25, 30, 35, 40]
+```
+
+Extract only numbers greater than 20 using list comprehension.
+
+Expected output:
+
+```python
+[25, 30, 35, 40]
+```
+
+### Question 4: Shallow Copy
+
+Create a nested list, make a shallow copy and modify an inner list. Observe the changes in the original.
+
+### Question 5: Deep Copy
+
+Create a nested list, make a deep copy and modify an inner list. Check whether the original changes.
+
+---
+
+# 9. Key Takeaways
+
+1. Shallow copy creates a new outer object but shares nested objects.
+2. Deep copy recursively creates separate copies of nested objects.
+3. `copy.copy()` creates a shallow copy.
+4. `copy.deepcopy()` creates a deep copy.
+5. `.copy()` and `[:]` also create shallow copies for lists.
+6. `==` compares values, whereas `is` checks object identity.
+7. List comprehension creates lists in a concise way.
+8. List comprehension supports loops, conditions and if-else expressions.
+9. `if` filters elements, whereas `if-else` selects values for every element.
+
+**Topics Covered:** Python Lists, Object Identity, Memory References, Shallow Copy, Deep Copy, List Comprehension, Conditional Expressions.
